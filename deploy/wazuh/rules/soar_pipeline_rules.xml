@@ -1,0 +1,32 @@
+<group name="soar_pipeline,">
+  <rule id="110001" level="3">
+    <decoded_as>json</decoded_as>
+    <field name="integration">soar_pipeline</field>
+    <description>SOAR Pipeline JSON events (grouping)</description>
+    <options>no_full_log</options>
+  </rule>
+
+  <rule id="110010" level="12">
+    <decoded_as>json</decoded_as>
+    <field name="integration">soar_pipeline</field>
+    <field name="module">fortinet</field>
+    <field name="severity">critical</field>
+    <description>SOAR Pipeline: Fortinet critical event</description>
+  </rule>
+
+  <rule id="110020" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="integration">soar_pipeline</field>
+    <field name="module">openvas</field>
+    <field name="severity">high</field>
+    <description>SOAR Pipeline: OpenVAS high vulnerability</description>
+  </rule>
+
+  <rule id="110030" level="7">
+    <decoded_as>json</decoded_as>
+    <field name="integration">soar_pipeline</field>
+    <field name="module">nmap</field>
+    <field name="event_type">network_exposure</field>
+    <description>SOAR Pipeline: Nmap network exposure</description>
+  </rule>
+</group>

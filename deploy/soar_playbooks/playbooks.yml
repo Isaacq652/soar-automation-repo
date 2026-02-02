@@ -1,0 +1,46 @@
+playbooks:
+  - name: Fortinet Critical Blocked RDP
+    trigger:
+      source: wazuh
+      match:
+        integration: soar_pipeline
+        module: fortinet
+        severity: critical
+        event_type: firewall_event
+        dstport: 3389
+    actions:
+      automated:
+        - action: create_case
+          target: thehive
+          fields:
+            title: "CRITICAL: Fortinet blocked RDP attempt"
+            severity: 3
+            tags: ["soar_pipeline","fortinet","rdp","blocked"]
+        - action: enrich_ioc
+          target: cortex
+          analyzers: ["AbuseIPDB_1_0","VirusTotal_GetReport_3_0"]
+          iocs: ["srcip"]
+      requires_human_approval:
+        - action: block_ip
+          target: firewall
+          reason: "Escalate to network team before blocking in perimeter."
+
+  - name: OpenVAS High Vulnerability
+    trigger:
+      source: wazuh
+      match:
+        integration: soar_pipeline
+        module: openvas
+        severity: high
+        event_type: vuln_scan
+    actions:
+      automated:
+        - action: create_ticket
+          target: itsm
+          fields:
+            priority: P2
+            summary: "High vulnerability detected by OpenVAS"
+      requires_human_approval:
+        - action: patch_or_mitigate
+          target: change_management
+          reason: "Patch may impact availability; CAB approval required."

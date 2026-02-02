@@ -1,0 +1,4 @@
+<decoder name="soar_pipeline_json">
+  <prematch>^{</prematch>
+  <plugin_decoder>JSON_Decoder</plugin_decoder>
+</decoder>

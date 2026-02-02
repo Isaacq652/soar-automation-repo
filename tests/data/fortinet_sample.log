@@ -1,0 +1,2 @@
+date=2026-01-30 time=10:01:02 devname="FGT60F" type=traffic subtype=forward level=warning srcip=10.0.0.5 dstip=93.184.216.34 dstport=443 action=accept msg="Allowed outbound HTTPS"
+date=2026-01-30 time=10:02:10 devname="FGT60F" type=utm subtype=virus level=critical srcip=10.0.0.20 dstip=203.0.113.10 dstport=80 action=blocked msg="Malware blocked"

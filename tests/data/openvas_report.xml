@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<report>
+  <results>
+    <result>
+      <host>10.10.7.15</host>
+      <hostname>srv-db-01</hostname>
+      <port>443/tcp</port>
+      <nvt oid="123456">
+        <name>Vulnerability Example Plugin</name>
+      </nvt>
+      <severity>8.6</severity>
+      <cve>CVE-2021-XXXXX</cve>
+      <cvss_vector>AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</cvss_vector>
+    </result>
+  </results>
+</report>
